@@ -1,0 +1,61 @@
+EJEMPLO DE LOGIN CON CONTRASEÑAS CIFRADAS · PHP + MySQL/MariaDB (mysqli)
+=======================================================================
+Una página de login que comprueba el usuario y la contraseña contra la tabla
+usuarios. Las contraseñas se guardan cifradas con password_hash() y se
+comprueban con password_verify(). Si el login es correcto se crea la sesión
+y se muestra bienvenida.php con el nombre de usuario leído de la sesión; si
+no, se vuelve al formulario de login con un mensaje de error.
+
+Probado con PHP 8.3 y MariaDB; compatible con PHP 8.5.
+
+Contenido
+---------
+00_bd/login.sql                base de datos aplicacion, tabla usuarios con 3 usuarios
+                               y el usuario de la aplicación (aplicacion / clave_app)
+01_utilidades/generar_hash.php calcula el hash de una contraseña nueva
+02_aplicacion/conexion.php     conexión con la base de datos (servidor «mysql»)
+02_aplicacion/login.php        formulario de login (muestra el error si ?error=1)
+02_aplicacion/validar.php      comprueba los datos, crea la sesión y redirige
+02_aplicacion/bienvenida.php   página privada: muestra el usuario de la sesión
+02_aplicacion/logout.php       cierra la sesión y vuelve al login
+02_aplicacion/estilos.css      estilos comunes
+
+Usuarios de prueba
+------------------
+  usuario   contraseña
+  ana       ana1234
+  luis      luis1234
+  marta     marta1234
+
+Puesta en marcha con Docker
+---------------------------
+1. Importa la base de datos en el contenedor «mysql»:
+     docker compose exec -T mysql mysql -u root -p < 00_bd/login.sql
+   (con una imagen de MariaDB, el cliente también se llama mariadb)
+2. Copia la carpeta ejemplo_login en la carpeta que sirve el contenedor web
+   y abre:  http://localhost/ejemplo_login/02_aplicacion/login.php
+3. El contenedor de PHP necesita la extensión mysqli
+   (imagen oficial php:apache: docker-php-ext-install mysqli).
+
+Sin Docker (Ubuntu/Debian con Apache): sudo mariadb < 00_bd/login.sql,
+copia la carpeta en /var/www/html y cambia "mysql" por "localhost" en
+conexion.php.
+
+Para añadir un usuario
+----------------------
+1. Calcula el hash:  php 01_utilidades/generar_hash.php nuevaclave
+2. Insértalo (como root, porque el usuario de la aplicación solo puede leer):
+     INSERT INTO usuarios (usuario, nombre, password)
+     VALUES ('pepe', 'Pepe López', '$2y$12$...el hash...');
+
+Pruebas realizadas
+------------------
+  bienvenida.php sin iniciar sesión        → vuelve a login.php
+  validar.php abierto con GET              → vuelve a login.php
+  ana / contraseña incorrecta              → login.php?error=1
+  usuario que no existe                    → login.php?error=1
+  usuario: ' OR '1'='1 (inyección SQL)     → login.php?error=1
+  ana / ana1234                            → bienvenida.php: «Hola, ana»
+                                             (el identificador de sesión cambia)
+  login.php con la sesión ya iniciada      → bienvenida.php
+  logout.php                               → login.php; bienvenida.php ya no se ve

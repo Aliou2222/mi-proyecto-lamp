@@ -1,0 +1,7 @@
+body { font-family: system-ui, sans-serif; max-width: 420px; margin: 3rem auto; padding: 0 1rem; color: #1b1a2e; }
+h1 { color: #4f5b93; }
+form { display: flex; flex-direction: column; gap: .4rem; }
+input { padding: .5rem; font-size: 1rem; }
+button { margin-top: .8rem; padding: .6rem; background: #777bb4; color: #fff; border: 0; border-radius: 4px; font-size: 1rem; cursor: pointer; }
+.error { background: #fdecec; border-left: 4px solid #d23c3c; padding: .6rem; }
+a { color: #4f5b93; }

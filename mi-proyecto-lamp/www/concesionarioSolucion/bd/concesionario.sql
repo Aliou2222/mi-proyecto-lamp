@@ -31,6 +31,20 @@ INSERT INTO vehiculos (matricula, marca, modelo, fecha, kms) VALUES
 ('9012KLM', 'BMW',        'Serie 3',    '2019-04-25',  70000),
 ('0123LMN', 'Dacia',      'Sandero',    '2024-01-20',   5000);
 
+
+-- Contraseñas de prueba (solo para clase):
+--   ana   / ana1234
+--   luis  / luis1234
+--   marta / marta1234
+-- Los hashes se han generado con password_hash() (bcrypt, coste 12).
+-- Para crear otros, usa 01_utilidades/generar_hash.php
+INSERT INTO usuarios (usuario, nombre, password) VALUES
+('ana',   'Ana García Soler',   '$2y$12$LscAerOqHVA7FSXA8mRoTe0/uelJilD31CeFx.98xQHlkk4/0WZu6'),
+('luis',  'Luis Navarro Peris', '$2y$12$QUk0P67btdUDyagFqSv3n.TmIh2uL4rN1IqLx/NrlUfSVzKvs/JOi'),
+('marta', 'Marta Ibáñez Vidal', '$2y$12$FrGrL.HKyI5UtZeBDiIdg.bZUXL39I2HXT/40KRPVwp8.d/7K8p26');
+
+
+
 -- Usuario de la aplicación (opcional, recomendado en lugar de root)
 CREATE USER IF NOT EXISTS 'concesionario'@'localhost' IDENTIFIED BY 'concesionario';
 GRANT SELECT, INSERT, UPDATE, DELETE ON concesionario.* TO 'concesionario'@'localhost';

@@ -1,4 +1,5 @@
 <?php
+session_start();
 // Desactivamos las excepciones de MySQLi: los errores se comprueban a mano
 // mirando el valor devuelto por cada función (false = error).
 mysqli_report(MYSQLI_REPORT_OFF);
@@ -12,14 +13,12 @@ const DB_NAME = 'concesionario';
 function conectar()
 {
     $conexion = mysqli_connect(DB_HOST, DB_USER, DB_PASS, DB_NAME);
-
+    
     if (!$conexion) {
-        cabecera('Error de conexión');
-        mensaje('No se pudo conectar con la base de datos: ' . mysqli_connect_error(), 'error');
-        pie();
-        exit;
+        error_log('Error de conexión: ' . mysqli_connect_error());
+        exit('<p>No se puede conectar con la base de datos. Inténtalo más tarde.</p>');
     }
-
+    
     mysqli_set_charset($conexion, 'utf8mb4');
     return $conexion;
 }

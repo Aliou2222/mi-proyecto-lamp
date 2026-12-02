@@ -1,4 +1,5 @@
 <?php
+session_start();
 require __DIR__ . '/conexion.php'; //busca en el mismo directorio el archivo, y puede sacar informacion de ella
 
 $errores = [];
